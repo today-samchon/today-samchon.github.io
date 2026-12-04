@@ -1,30 +1,30 @@
 [
   {
-    "id": "C250DAE3F37F4DDC7",
-    "product_code": "C250DAE3F37F4DDC7",
+    "id": "C9426BC19370709E8",
+    "product_code": "C9426BC19370709E8",
     "platform": "coupang",
     "taca_item_id": "5683026249",
     "product_id": "5683026249",
-    "title": "[오티삼립]토종효모로 만든 통밀식빵 755g 4봉",
+    "title": "[오티삼립]토종효모로 만든 통밀식빵 755g 2봉",
     "variant": "",
-    "image_url": "https://ads-partners.coupang.com/image1/6iCOLvS9xy7LfITM6uVzhKq6Wgx_INzJJ3sPzRs9iy_CcwZk2XEWTt6ux6Nzw6Q7JWP-gTN98Lt1Ul-Pz48_2b3J0KUTucLJqJWethW4pf_cdyygEBv_FCkfaXAitCGoqhr_otyH5XRZESOxmpFX6Fsi9I1KE25SD3MaPrRfkONm53gfTWNLRXuQVIzBNvF9GdsJqJRJ2PUBOGu7KUsyuAeMTFryj_YZvy_LvlNu9zInesUS424o4Az3ZnCzOTIwvr95igkxl9nTlxFW3lJfpnCkiZ2bl0ZjWtjajKyEz6qkKwA-jDCeQk5zdldUMzGu5KrVTxqKpBqWcLfFlZOzRlZco0NZqg-t-T62Cj_zu0g7jGpLS530-dxcKkKKprLFpkQlESWbU7p551W6X2Upu3Lm-bSyVe5v6FYPQ2zHDzZHm0M4AwvMtXBO5tiKfDlwfctK6wTQNjxYunBjM-aHP8Y9d1oPFV2aXkdCRiHNW3AVS73-xAn5TY7XKrtAcgS6mSAIckn8qRGCcXdzJs5T0qESFqM92eJbrg2t2tzbUgUhPfzBH5SuA41UT_8aF4rMfHkRGRev1TtOqKHJXtEorpuiwbA=",
+    "image_url": "https://ads-partners.coupang.com/image1/Hi3vCXhlpZ-J20H-Hp4sFSdqlBaqOitVa9X4DdLFjJg2CgNvpBIM3bGMZyU6pHM2jJXmeD-ySdwHBd816S5h9XngymSr24UTyNSjR-Dxg-_UeWugqQGlsy-ipEYo2-GoSzVmncsVR7ho3FI2K5DxufI4pn-IIsJh_NKmhQotlpX5BSOd7vp9dVSL8h5YTW8Acbq46ZmSn8923yEz8795LMYMZZN3ynaDl8L-DRR2pGulCexDiCAdYNdg8vpDMwrCjBu3yWa39c7uUo1b8AqdXal2erz_V5kTDtjpabY0IEAK9GQxFmpsGPnzmpV3yLCD7tlDOxYTcKNKFT6Cqe4zX8Ew5szCBpWniS2DLzDa6c5YvuWgEzL3mRNR0bRK_P57Tq6i75MDU2tgvHNsooyuM2jn67GR3gzI20CjSzqH0VRB1sPdIQw3XxTWhmrofS3YVsSx5Knh7V03k9kO4pPnfGlu_oqO5olzmE7y5TE4qUYrM8ZOsITV1NqteK9H93rH_TRLk82YyxLMg137t1da2oIOa6TqYqT4nuQhPlbt1GWIyDMswlqtuY739eX6yK4iw80efhX0m_Ksy2M=",
     "image_fit": "contain",
-    "link_url": "https://link.coupang.com/re/AFFSDP?lptag=AF6687674&pageKey=5683026249&itemId=23349633882&vendorItemId=94502156941&traceid=V0-153-3cd037dce7ecb2d6&requestid=20261204000106064130151956&token=31850C%7CGM&pt=0&slot=10",
-    "price_label": "13,500원",
-    "price_checked_at": "2026-12-04T00:01:06.319077+09:00",
+    "link_url": "https://link.coupang.com/re/AFFSDP?lptag=AF6687674&pageKey=5683026249&itemId=19249178255&vendorItemId=91014101205&traceid=V0-153-3cd037dce7ecb2d6&requestid=20261205000106272168702177&token=31850C%7CGM&pt=0&slot=4",
+    "price_label": "8,870원",
+    "price_checked_at": "2026-12-05T00:01:06.501074+09:00",
     "unit_price_text": "",
     "category": "식품",
     "is_featured": true,
     "managed_by": "daily_marketing_v2",
-    "featured_day": "2026-12-04",
+    "featured_day": "2026-12-05",
     "featured_state": "scheduled",
     "featured_slot": "morning-video",
     "channels": [
       "instagram",
       "youtube"
     ],
-    "item_id": "23349633882",
-    "vendor_item_id": "94502156941",
+    "item_id": "19249178255",
+    "vendor_item_id": "91014101205",
     "shipping": "무료배송"
   },
   {
@@ -54,6 +54,33 @@
     "link_url": "https://link.coupang.com/a/hOAWQC9gnQ",
     "category": "식품",
     "is_featured": true
+  },
+  {
+    "id": "C250DAE3F37F4DDC7",
+    "product_code": "C250DAE3F37F4DDC7",
+    "platform": "coupang",
+    "taca_item_id": "5683026249",
+    "product_id": "5683026249",
+    "title": "[오티삼립]토종효모로 만든 통밀식빵 755g 4봉",
+    "variant": "",
+    "image_url": "https://ads-partners.coupang.com/image1/6iCOLvS9xy7LfITM6uVzhKq6Wgx_INzJJ3sPzRs9iy_CcwZk2XEWTt6ux6Nzw6Q7JWP-gTN98Lt1Ul-Pz48_2b3J0KUTucLJqJWethW4pf_cdyygEBv_FCkfaXAitCGoqhr_otyH5XRZESOxmpFX6Fsi9I1KE25SD3MaPrRfkONm53gfTWNLRXuQVIzBNvF9GdsJqJRJ2PUBOGu7KUsyuAeMTFryj_YZvy_LvlNu9zInesUS424o4Az3ZnCzOTIwvr95igkxl9nTlxFW3lJfpnCkiZ2bl0ZjWtjajKyEz6qkKwA-jDCeQk5zdldUMzGu5KrVTxqKpBqWcLfFlZOzRlZco0NZqg-t-T62Cj_zu0g7jGpLS530-dxcKkKKprLFpkQlESWbU7p551W6X2Upu3Lm-bSyVe5v6FYPQ2zHDzZHm0M4AwvMtXBO5tiKfDlwfctK6wTQNjxYunBjM-aHP8Y9d1oPFV2aXkdCRiHNW3AVS73-xAn5TY7XKrtAcgS6mSAIckn8qRGCcXdzJs5T0qESFqM92eJbrg2t2tzbUgUhPfzBH5SuA41UT_8aF4rMfHkRGRev1TtOqKHJXtEorpuiwbA=",
+    "image_fit": "contain",
+    "link_url": "https://link.coupang.com/re/AFFSDP?lptag=AF6687674&pageKey=5683026249&itemId=23349633882&vendorItemId=94502156941&traceid=V0-153-3cd037dce7ecb2d6&requestid=20261204000106064130151956&token=31850C%7CGM&pt=0&slot=10",
+    "price_label": "현재 가격 확인",
+    "price_checked_at": "2026-12-04T00:01:06.319077+09:00",
+    "unit_price_text": "",
+    "category": "식품",
+    "is_featured": true,
+    "managed_by": "daily_marketing_v2",
+    "featured_day": "2026-12-04",
+    "featured_state": "historical",
+    "featured_slot": "morning-video",
+    "channels": [
+      "instagram",
+      "youtube"
+    ],
+    "item_id": "23349633882",
+    "vendor_item_id": "94502156941"
   },
   {
     "id": "C97511C772F362CF6",
@@ -135,33 +162,6 @@
     ],
     "item_id": "25611496672",
     "vendor_item_id": "92601995830"
-  },
-  {
-    "id": "C9426BC19370709E8",
-    "product_code": "C9426BC19370709E8",
-    "platform": "coupang",
-    "taca_item_id": "5683026249",
-    "product_id": "5683026249",
-    "title": "[오티삼립]토종효모로 만든 통밀식빵 755g 2봉",
-    "variant": "",
-    "image_url": "https://ads-partners.coupang.com/image1/8T9_SDpqG4iafJ0B8WO-w1RKjMvw1VsMnaIBY6AlFb3qIwxMDaV9mBt137aMsbBSFLyC8E5DaWXKYxBkxx9NTzJZxMAweClSMhiVTXzFd2hwjLCs_cgORK_GgcBsz4uTZIFgGk0CfyRTvpoJRIwlwjv95bi54aiGCCUAE092f41Qw9sL-RD8W60zFbEhRUYOxLD93VE_r5YWucgNuW_T3MFabkPbAbxpS_zRv9CCZgzlBr9E2dhw8jOFOo9vBh2ObR2hMw_RMjoh3J13kCPobFM05q_CAorNy_pTUrLTncxzXPl2f9nsTYdtpf8UlofJAEy1R6xYkU2tMacfPD0OVBCZh4qYQvWt-Eu_uXuuvOjkd6WDvJyg_m6Sqqqlygk0pY8mO2QF4jAZ3znFouOWmscKpPG0Do2zW-4yZuSp-jCczIFDS1lQsSypCu9eOnJ9Z7oli4axFfcr2at_CqB8AeZLXcs3-z9klQHdFhYOoD-LfOj8M4uaWTelYSzcA04uHIIqOw3il4axTxVcHeaoE2gPqzk8cGvlkWle6G04eGHyAS3hPjx3w0kmyf2kfvADovyKcph56tHdli-eDTdYzMkm",
-    "image_fit": "contain",
-    "link_url": "https://link.coupang.com/re/AFFSDP?lptag=AF6687674&pageKey=5683026249&itemId=19249178255&vendorItemId=91014101205&traceid=V0-153-3cd037dce7ecb2d6&requestid=20261201000106284036141365&token=31850C%7CGM&pt=0&slot=4",
-    "price_label": "현재 가격 확인",
-    "price_checked_at": "2026-12-01T00:01:06.563447+09:00",
-    "unit_price_text": "",
-    "category": "식품",
-    "is_featured": true,
-    "managed_by": "daily_marketing_v2",
-    "featured_day": "2026-12-01",
-    "featured_state": "historical",
-    "featured_slot": "morning-video",
-    "channels": [
-      "instagram",
-      "youtube"
-    ],
-    "item_id": "19249178255",
-    "vendor_item_id": "91014101205"
   },
   {
     "id": "C6E27E703A96EE1FE",
