@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 00:01",
+  "updated_at": "2026-12-15 22:27",
   "toss_deals": [
     {
       "id": 13,
@@ -1183,6 +1183,30 @@
       "link_url": "https://toss.shopping/_m/7L8u7xNd"
     }
   ],
+  "toss_landings": [
+    {
+      "landing_type": "SHOPPING_DEALS",
+      "title": "토스쇼핑 오늘의 특가지면",
+      "subtitle": "매일 바뀌는 토스쇼핑 특가 상품 바로 보기",
+      "badge": "토스 특가지면",
+      "cta_text": "토스 특가 보러가기",
+      "platform": "toss",
+      "link_url": "https://toss.shopping/_m/HlH03Fvk",
+      "shortUrl": "https://toss.shopping/_m/HlH03Fvk",
+      "updated_at": "2026-12-15T22:27:20.712905+09:00"
+    },
+    {
+      "landing_type": "FRESH_FOOD",
+      "title": "토스쇼핑 오아시스마켓",
+      "subtitle": "신선식품·장보기 특가 상품 바로 보기",
+      "badge": "오아시스마켓",
+      "cta_text": "오아시스마켓 보기",
+      "platform": "toss",
+      "link_url": "https://toss.shopping/_m/9beSN5Ll",
+      "shortUrl": "https://toss.shopping/_m/9beSN5Ll",
+      "updated_at": "2026-12-15T22:27:20.712905+09:00"
+    }
+  ],
   "essentials": [],
   "uncle_picks": [
     {
@@ -1201,18 +1225,20 @@
   ],
   "sync_status": {
     "toss_deals": {
-      "state": "preserved_error",
-      "checked_at": "2026-12-15T00:01:05.554604+09:00",
-      "item_count": null,
+      "state": "disabled",
+      "checked_at": "2026-12-15T22:27:20.708359+09:00",
+      "item_count": 0,
       "raw_item_count": null,
-      "attempts": 3,
+      "attempts": 0,
+      "reason": "toss_product_api_discontinued",
       "last_success_at": "2026-11-25T00:00:05.439699+09:00"
     },
     "toss_bests": {
-      "state": "preserved_error",
-      "checked_at": "2026-12-15T00:01:05.592296+09:00",
-      "item_count": null,
-      "attempts": 1,
+      "state": "disabled",
+      "checked_at": "2026-12-15T22:27:20.708390+09:00",
+      "item_count": 0,
+      "attempts": 0,
+      "reason": "toss_product_api_discontinued",
       "last_success_at": "2026-11-25T00:00:05.549627+09:00"
     },
     "coupang_bests": {

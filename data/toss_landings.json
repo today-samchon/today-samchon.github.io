@@ -1,0 +1,24 @@
+[
+  {
+    "landing_type": "SHOPPING_DEALS",
+    "title": "토스쇼핑 오늘의 특가지면",
+    "subtitle": "매일 바뀌는 토스쇼핑 특가 상품 바로 보기",
+    "badge": "토스 특가지면",
+    "cta_text": "토스 특가 보러가기",
+    "platform": "toss",
+    "link_url": "https://toss.shopping/_m/HlH03Fvk",
+    "shortUrl": "https://toss.shopping/_m/HlH03Fvk",
+    "updated_at": "2026-12-15T22:27:20.712905+09:00"
+  },
+  {
+    "landing_type": "FRESH_FOOD",
+    "title": "토스쇼핑 오아시스마켓",
+    "subtitle": "신선식품·장보기 특가 상품 바로 보기",
+    "badge": "오아시스마켓",
+    "cta_text": "오아시스마켓 보기",
+    "platform": "toss",
+    "link_url": "https://toss.shopping/_m/9beSN5Ll",
+    "shortUrl": "https://toss.shopping/_m/9beSN5Ll",
+    "updated_at": "2026-12-15T22:27:20.712905+09:00"
+  }
+]
