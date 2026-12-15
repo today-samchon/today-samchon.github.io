@@ -188,6 +188,56 @@
         }
       } catch (_) {} return '#';
     }
+    // Stable measurement IDs never use list rank or price. No affiliate URL is transmitted.
+    function analyticsAttrs(item, link) {
+      let provider = '';
+      try {
+        const host = new URL(link).hostname;
+        if (host === 'link.coupang.com') provider = 'coupang';
+        else if (['toss.im', 'toss.shopping'].includes(host)) provider = 'toss';
+        else if (['naver.me', 'brandconnect.naver.com'].includes(host)) provider = 'naver';
+      } catch (_) {}
+      if (!provider || purchaseHref(link) === '#') return '';
+      const code = String(item.product_code || item.code || '');
+      const sourceId = String(item.taca_item_id || item.productId || item.product_id || '');
+      const option = [item.item_id || item.itemId || '', item.vendor_item_id || item.vendorItemId || '', item.variant || ''].join(':');
+      const identity = sourceId ? provider + ':' + sourceId + ':' + option
+        : provider + ':' + (item.title || item.displayName || '') + ':' + option + ':' + link;
+      let hash = 2166136261;
+      let secondHash = 2654435761;
+      for (let i = 0; i < identity.length; i++) {
+        hash = Math.imul(hash ^ identity.charCodeAt(i), 16777619) >>> 0;
+        secondHash = Math.imul(secondHash ^ identity.charCodeAt(i), 2246822519) >>> 0;
+      }
+      const stable = /^[A-Z][A-Z0-9_-]{2,79}$/.test(code) ? code : 'WEB_' + provider.toUpperCase() + '_' + hash.toString(16).toUpperCase().padStart(8, '0') + secondHash.toString(16).toUpperCase().padStart(8, '0');
+      return 'data-measure-product="' + stable + '" data-measure-provider="' + provider + '"';
+    }
+    function homeProductIdentity(item) {
+      const code = String(item.product_code || item.code || '');
+      if (/^[A-Z][A-Z0-9_-]{2,79}$/.test(code)) return 'code:' + code;
+      let provider = String(item.platform || item.source || 'unknown');
+      try {
+        const host = new URL(item.link_url).hostname;
+        if (host === 'link.coupang.com') provider = 'coupang';
+        else if (['toss.im', 'toss.shopping'].includes(host)) provider = 'toss';
+        else if (['naver.me', 'brandconnect.naver.com'].includes(host)) provider = 'naver';
+      } catch (_) {}
+      const sourceId = item.taca_item_id || item.product_id || item.productId;
+      const option = [item.item_id || '', item.vendor_item_id || '', item.variant || ''].join(':');
+      if (sourceId) return provider + ':' + sourceId + ':' + option;
+      if (purchaseHref(item.link_url) !== '#') return provider + ':' + item.link_url + ':' + option;
+      return provider + ':' + item.title + ':' + option;
+    }
+    function prepareHomeProduct(item, now = Date.now()) {
+      const result = { ...item };
+      if (item.managed_by !== 'daily_marketing_v2') return result;
+      const today = new Date(now + 9 * 3600000).toISOString().slice(0, 10);
+      const checked = Date.parse(item.price_checked_at);
+      if (item.featured_state === 'historical' || item.featured_day !== today || !Number.isFinite(checked) || checked > now || now - checked > 86400000) {
+        Object.assign(result, {featured_state: 'historical', price_label: '현재 가격 확인', original_price: '', discount_rate: 0, unit_price_text: '', conditions: '', shipping: ''});
+      }
+      return result;
+    }
     document.addEventListener('DOMContentLoaded',()=>{
       const mark=()=>document.querySelectorAll('a[href="#"]').forEach(a=>{
         a.setAttribute('aria-disabled','true');
@@ -201,6 +251,7 @@
     });
   </script>
 
+  <script src="./samchon_measurement.js" data-config="/analytics.json" defer></script>
 </head>
 
 <body
@@ -298,7 +349,16 @@
     <!-- ======================================================== -->
     <section id="home-hub-view" class="p-3 space-y-3 flex-1">
 
-      <section class="bg-white border border-stone-200 rounded-2xl p-3 space-y-2" aria-labelledby="today-products-heading">
+      <section id="toss-landings-section" class="hidden bg-white border border-blue-200/80 rounded-2xl p-3 space-y-2" aria-labelledby="toss-landings-heading">
+        <div class="flex items-center justify-between">
+          <h2 id="toss-landings-heading" class="text-base font-black text-stone-900">토스쇼핑 특가 바로가기</h2>
+          <span class="text-[11px] font-semibold text-[#3182F6]">공식 지면 링크</span>
+        </div>
+        <p class="text-xs text-stone-500">토스쇼핑 특가지면과 오아시스마켓으로 바로 이동합니다.</p>
+        <div id="toss-landings-track" class="grid grid-cols-2 gap-2.5"></div>
+      </section>
+
+      <section id="today-products-section" class="bg-white border border-stone-200 rounded-2xl p-3 space-y-2" aria-labelledby="today-products-heading">
         <h2 id="today-products-heading" class="text-base font-black text-stone-900">오늘의 토스 하루특가</h2>
         <p id="today-products-status" class="text-xs text-stone-500" role="status"></p>
         <div id="today-products-track" class="grid grid-cols-2 gap-3"></div>
@@ -349,7 +409,7 @@
           aria-controls="shorts-slider-track" aria-expanded="false">상품 더 보기</button>
       </section>
 
-      <section class="bg-white border border-stone-200 rounded-2xl p-3 space-y-2" aria-labelledby="best-products-heading">
+      <section id="best-products-section" class="bg-white border border-stone-200 rounded-2xl p-3 space-y-2" aria-labelledby="best-products-heading">
         <h2 id="best-products-heading" class="text-base font-black text-stone-900">토스 베스트</h2>
         <p class="text-xs text-stone-500">오늘의 하루특가와 별도로 집계된 인기 상품입니다.</p>
         <div id="best-products-track" class="grid grid-cols-2 gap-3"></div>
@@ -568,6 +628,7 @@
       <div class="pt-1 text-[10px] text-stone-400">
         © 2026 today-samchon. All rights reserved.
       </div>
+      <a href="./privacy.html" class="inline-block text-xs underline underline-offset-2">방문 통계 안내 · 측정 제외</a>
     </footer>
 
     <!-- FLOATING ACTION BUTTONS -->
@@ -612,6 +673,9 @@
       updated_at: '',
       shorts_items: [],
       toss_deals: [],
+      toss_landings: [],
+      toss_disabled: false,
+      toss_bests_disabled: false,
       coupang_bests: [],
       toss_bests: [],
       essentials: [],
@@ -664,6 +728,16 @@
       return status?.state === 'updated' && Number.isFinite(checked) && checked <= at && seoulDay(checked) === seoulDay(at);
     }
 
+    function currentCoupangRows(rows, status, at = Date.now()) {
+      // A failed keyword must not hide the other freshly collected search results.
+      const collection = status?.state === 'partial_update' ? {...status, state: 'updated'} : status;
+      return (rows || []).filter(item => {
+        if (item.managed_by !== 'coupang_api_v1') return true;
+        const checked = Date.parse(item.price_checked_at || '');
+        return isCurrentCollection(collection, at) && Number.isFinite(checked) && checked <= at && seoulDay(checked) === seoulDay(at);
+      });
+    }
+
     let renderedDay = seoulDay(Date.now());
     async function loadProductData() {
       loadingStateEl.classList.remove('hidden');
@@ -701,6 +775,7 @@
         const [
           shortsItemsData,
           tossDealsData,
+          tossLandingsData,
           coupangBestsData,
           tossBestsData,
           samchonPicksData,
@@ -708,6 +783,7 @@
         ] = await Promise.all([
           fetchJsonSafe('./data/shorts_items.json' + cacheBust),
           fetchJsonSafe('./data/toss_deals.json' + cacheBust),
+          fetchJsonSafe('./data/toss_landings.json' + cacheBust),
           fetchJsonSafe('./data/coupang_bests.json' + cacheBust),
           fetchJsonSafe('./data/toss_bests.json' + cacheBust),
           fetchJsonSafe('./data/samchon_picks.json' + cacheBust),
@@ -719,6 +795,7 @@
         // 각 카테고리별 독립 데이터 적용 (개별 파일 우선 ➔ 없으면 legacy fallback)
         appData.shorts_items = extractList(shortsItemsData, legacy.shorts_items || []);
         appData.toss_deals = extractList(tossDealsData, legacy.toss_deals || []);
+        appData.toss_landings = extractList(tossLandingsData, legacy.toss_landings || []);
         appData.coupang_bests = extractList(coupangBestsData, legacy.coupang_bests || []);
         appData.toss_bests = extractList(tossBestsData, legacy.toss_bests || []);
         appData.uncle_picks = extractList(samchonPicksData, legacy.uncle_picks || []);
@@ -726,15 +803,24 @@
         // Only a successful collection from the current KST day may appear as current.
         const syncStates = legacy.sync_status || {};
         const checkedNow = Date.now();
+        const tossDealsDisabled = syncStates.toss_deals?.state === 'disabled';
+        const tossBestsDisabled = syncStates.toss_bests?.state === 'disabled';
+        appData.toss_disabled = tossDealsDisabled;
+        appData.toss_bests_disabled = tossBestsDisabled;
         const retained = [['toss_deals','하루특가'],['toss_bests','베스트']]
-          .filter(([key]) => !isCurrentCollection(syncStates[key], checkedNow))
+          .filter(([key]) => syncStates[key]?.state !== 'disabled' && !isCurrentCollection(syncStates[key], checkedNow))
           .map(([,label]) => label);
         if (!isCurrentCollection(syncStates.toss_deals, checkedNow)) appData.toss_deals = [];
         if (!isCurrentCollection(syncStates.toss_bests, checkedNow)) appData.toss_bests = [];
+        const coupangRows = appData.coupang_bests || [];
+        appData.coupang_bests = currentCoupangRows(coupangRows, syncStates.coupang_bests, checkedNow);
+        if (appData.coupang_bests.length < coupangRows.length) retained.push('쿠팡 API 상품');
         renderedDay = seoulDay(checkedNow);
         document.getElementById('today-products-status').textContent = appData.toss_deals.length
           ? '오늘 확인한 하루특가입니다. 구매처에서 최종 가격과 재고를 확인하세요.'
-          : '하루특가 갱신 대기 중입니다. 오늘 확인되지 않은 이전 상품은 표시하지 않습니다.';
+          : (tossDealsDisabled
+            ? '토스 상품 목록 조회가 종료되어 토스쇼핑 특가지면·오아시스마켓 바로가기로 제공됩니다.'
+            : '하루특가 갱신 대기 중입니다. 오늘 확인되지 않은 이전 상품은 표시하지 않습니다.');
         const syncNotice = document.getElementById('sync-status-notice');
         if (syncNotice) {
           syncNotice.hidden = retained.length === 0;
@@ -771,6 +857,12 @@
 
           const formatted = {
             id: item.id || (mergedFoodItems.length + 1),
+            product_code: item.product_code || item.code || "",
+            product_id: item.product_id || item.productId || "",
+            item_id: item.item_id || item.itemId || "",
+            vendor_item_id: item.vendor_item_id || item.vendorItemId || "",
+            taca_item_id: item.taca_item_id || "",
+            variant: item.variant || "",
             title: item.title || item.displayName || '특가 상품',
             price_label: item.price_label || (item.displayPrice ? item.displayPrice.toLocaleString() + '원' : (item.sale_price ? item.sale_price.toLocaleString() + '원' : '특가 확인')),
             original_price: item.original_price ? (typeof item.original_price === 'number' ? item.original_price.toLocaleString() + '원' : item.original_price) : '',
@@ -799,7 +891,7 @@
         // 전체 카테고리가 모두 비어있을 때만 에러 화면 노출
         const totalItemsCount = appData.food_items.length + appData.uncle_picks.length;
 
-        if (totalItemsCount === 0 && !legacyData && !shortsItemsData && !tossDealsData && !tossBestsData) {
+        if (totalItemsCount === 0 && !legacyData && !shortsItemsData && !tossDealsData && !tossLandingsData && !tossBestsData) {
           throw new Error('모든 카테고리 데이터를 불러오지 못했습니다.');
         }
 
@@ -1006,8 +1098,42 @@
       more.setAttribute('aria-expanded', 'true');
     }
 
+    function renderTossLandings() {
+      const section = document.getElementById('toss-landings-section');
+      const track = document.getElementById('toss-landings-track');
+      if (!section || !track) return;
+      const items = (appData.toss_landings || []).filter(item => purchaseHref(item.link_url) !== '#');
+      section.classList.toggle('hidden', items.length === 0);
+      if (!items.length) {
+        track.innerHTML = '';
+        return;
+      }
+      track.innerHTML = items.map(item => {
+        const landingHref = purchaseHref(item.link_url);
+        const badge = escapeHtml(item.badge || '토스쇼핑');
+        const title = escapeHtml(item.title || '토스쇼핑 특가');
+        const subtitle = escapeHtml(item.subtitle || '');
+        const cta = escapeHtml(item.cta_text || '바로 보기');
+        return `
+          <a href="${escapeHtml(landingHref)}" target="_blank" rel="noopener noreferrer sponsored"
+            class="flex flex-col justify-between rounded-xl border border-blue-200 bg-blue-50/40 hover:bg-blue-50 hover:border-[#3182F6] p-3 transition active:scale-[0.98]">
+            <div class="space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded-full bg-[#3182F6] text-white text-[10px] font-bold">${badge}</span>
+              <div class="text-[13px] font-black text-stone-900 leading-snug">${title}</div>
+              ${subtitle ? `<p class="text-[11px] text-stone-600 leading-snug">${subtitle}</p>` : ''}
+            </div>
+            <span class="mt-2.5 inline-flex items-center justify-center w-full py-2 rounded-lg bg-[#3182F6] text-white text-[12px] font-extrabold">${cta} →</span>
+          </a>`;
+      }).join('');
+    }
+
     // Keep video history, today's deals and best sellers in distinct sections.
     function renderShortsSlider() {
+      renderTossLandings();
+      const todaySection = document.getElementById('today-products-section');
+      const bestSection = document.getElementById('best-products-section');
+      if (todaySection) todaySection.classList.toggle('hidden', Boolean(appData.toss_disabled) && !(appData.toss_deals || []).length);
+      if (bestSection) bestSection.classList.toggle('hidden', Boolean(appData.toss_bests_disabled) && !(appData.toss_bests || []).length);
       renderHomeGroup('shorts-slider-track', 'home-products-more', appData.shorts_items, true);
       renderHomeGroup('today-products-track', 'today-products-more', appData.toss_deals, false);
       renderHomeGroup('best-products-track', 'best-products-more', appData.toss_bests, false);
@@ -1021,12 +1147,10 @@
       const seen = new Set();
       const sources = [[products || [], fromVideo]];
       sources.forEach(([products, fromVideo]) => products.forEach(item => {
-        const keys = [item.taca_item_id ? 'toss:' + item.taca_item_id : '',
-          purchaseHref(item.link_url) !== '#' ? 'url:' + item.link_url : ''].filter(Boolean);
-        if (!keys.length) keys.push('title:' + item.title + ':' + (item.variant || ''));
-        if (keys.some(key => seen.has(key))) return;
-        keys.forEach(key => seen.add(key));
-        items.push({ ...item, fromVideo });
+        const key = homeProductIdentity(item);
+        if (seen.has(key)) return;
+        seen.add(key);
+        items.push({ ...prepareHomeProduct(item), fromVideo });
       }));
       const more = document.getElementById(buttonId);
       more.classList.toggle('hidden', items.length <= 4);
@@ -1064,7 +1188,7 @@
             class="shorts-card-item ${index >= 4 ? 'home-product-extra hidden' : ''} min-w-0 bg-white rounded-2xl ${pTheme.cardBorder} transition-all duration-200 overflow-hidden flex flex-col justify-between group shadow-xs">
             
             <!-- 정사각 비율 썸네일 컨테이너 -->
-            <a href="${escapeHtml(purchaseHref(item.link_url))}" target="_blank" rel="noopener noreferrer"
+            <a href="${escapeHtml(purchaseHref(item.link_url))}" ${analyticsAttrs(item, item.link_url)} target="_blank" rel="noopener noreferrer"
               class="relative aspect-square w-full bg-stone-100 overflow-hidden block">
               
               <img 
@@ -1076,7 +1200,7 @@
                 onerror="this.onerror=null; this.src='${fallbackSvg.replace(/'/g, '%27')}';"
               >
 
-              ${item.fromVideo ? '<span class="absolute bottom-2 left-2 bg-stone-900/85 text-white text-[10px] font-bold px-2 py-1 rounded-md">영상에 나온 상품</span>' : ''}
+              ${item.fromVideo ? '<span class="absolute bottom-2 left-2 bg-stone-900/85 text-white text-[10px] font-bold px-2 py-1 rounded-md">영상 소개 상품</span>' : ''}
 
               <!-- 우측 상단: 할인율 배지 및 플랫폼 테마 뱃지 -->
               <div class="absolute top-1.5 right-1.5 flex flex-col items-end gap-1">
@@ -1093,13 +1217,14 @@
 
             <!-- 카드 하단 정보 및 링크 버튼 -->
             <div class="p-2.5 flex flex-col justify-between flex-1 bg-white">
-              <a href="${escapeHtml(purchaseHref(item.link_url))}" target="_blank" rel="noopener noreferrer" class="block">
+              <a href="${escapeHtml(purchaseHref(item.link_url))}" ${analyticsAttrs(item, item.link_url)} target="_blank" rel="noopener noreferrer" class="block">
                 <h4 class="text-[13px] font-bold text-stone-900 line-clamp-2 leading-snug min-h-[2.75em] ${pTheme.hoverTextColor} transition-colors" title="${escapeHtml(item.title)}">
                   ${escapeHtml(item.title)}
                 </h4>
               </a>
 
               <!-- 체감 단가 / 한 줄 팩트 뱃지 -->
+              ${item.variant ? `<p class="mt-1 text-[11px] leading-relaxed break-words text-stone-600">${escapeHtml(item.variant)}</p>` : ''}
               ${item.unit_price_text ? `
                 <div class="mt-1 flex items-center gap-0.5 bg-amber-50/90 border border-amber-200/80 rounded px-1.5 py-0.5 text-[9.5px] font-extrabold text-amber-900 tracking-tight truncate max-w-full">
                   <span class="text-amber-500 font-black">⚡</span>
@@ -1117,11 +1242,15 @@
                 <div class="text-[18px] font-black ${pTheme.textColor} tracking-tight leading-tight mt-0.5">
                   ${escapeHtml(item.price_label || '가격 확인')}
                 </div>
+                ${typeof item.conditions === 'string' && item.conditions ? `<p class="mt-1 text-[11px] leading-relaxed break-words text-stone-600">${escapeHtml(item.conditions)}</p>` : ''}
+                ${typeof item.shipping === 'string' && item.shipping ? `<p class="mt-1 text-[11px] leading-relaxed break-words text-stone-600">${escapeHtml(item.shipping)}</p>` : ''}
+                ${item.managed_by === 'daily_marketing_v2' && item.featured_state === 'historical' ? '<p class="mt-1 text-[10px] leading-relaxed text-stone-500">이전 소개 상품 · 현재 조건은 구매처에서 확인</p>' : ''}
+                ${item.managed_by === 'daily_marketing_v2' && item.featured_state !== 'historical' && Number.isFinite(Date.parse(item.price_checked_at)) ? `<p class="mt-1 text-[10px] leading-relaxed text-stone-500">${escapeHtml(new Date(Date.parse(item.price_checked_at) + 9 * 3600000).toISOString().slice(5, 16).replace('T', ' '))} KST 확인</p>` : ''}
               </div>
 
               <!-- 플랫폼 맞춤 액션 지향 CTA 버튼 -->
               <a 
-                href="${escapeHtml(purchaseHref(item.link_url))}"
+                href="${escapeHtml(purchaseHref(item.link_url))}" ${analyticsAttrs(item, item.link_url)}
                 target="_blank" 
                 rel="noopener noreferrer" 
                 class="mt-2 w-full min-h-[44px] px-2 ${pTheme.btnBg} text-[12px] font-bold rounded-xl shadow-xs flex items-center justify-center gap-1 active:scale-95 transition-all text-center tracking-tight"
@@ -1277,7 +1406,7 @@
 
               <!-- 플랫폼 테마 구매/보기 버튼 -->
               <a 
-                href="${escapeHtml(purchaseHref(item.link_url))}"
+                href="${escapeHtml(purchaseHref(item.link_url))}" ${analyticsAttrs(item, item.link_url)}
                 target="_blank" 
                 rel="noopener noreferrer" 
                 class="inline-flex items-center gap-1 px-3 py-2 ${pTheme.btnBg} text-[11.5px] font-extrabold rounded-xl shadow-xs hover:shadow active:scale-95 transition-all shrink-0 text-center tracking-tight"
@@ -1337,7 +1466,7 @@
               </div>
 
               <a 
-                href="${escapeHtml(purchaseHref(item.link_url))}"
+                href="${escapeHtml(purchaseHref(item.link_url))}" ${analyticsAttrs(item, item.link_url)}
                 target="_blank" 
                 rel="noopener noreferrer" 
                 class="inline-flex items-center gap-1 px-3 py-2 bg-[#3182F6] hover:bg-[#1B64DA] active:bg-[#1553B7] text-white text-[12px] font-extrabold rounded-xl shadow-xs hover:shadow active:scale-95 transition-all shrink-0"
@@ -1410,7 +1539,7 @@
               </div>
 
               <a 
-                href="${escapeHtml(purchaseHref(item.link_url))}"
+                href="${escapeHtml(purchaseHref(item.link_url))}" ${analyticsAttrs(item, item.link_url)}
                 target="_blank" 
                 rel="noopener noreferrer" 
                 class="inline-flex items-center gap-1 px-3 py-2 bg-[#E1251B] hover:bg-[#C01A11] active:bg-[#9E140C] text-white text-[12px] font-extrabold rounded-xl shadow-xs hover:shadow active:scale-95 transition-all shrink-0"
@@ -1485,7 +1614,7 @@
               </div>
 
               <a 
-                href="${escapeHtml(purchaseHref(item.link_url))}"
+                href="${escapeHtml(purchaseHref(item.link_url))}" ${analyticsAttrs(item, item.link_url)}
                 target="_blank" 
                 rel="noopener noreferrer" 
                 class="inline-flex items-center gap-1 px-3 py-2 bg-[#0055D6] hover:bg-[#003FB3] text-white text-[12px] font-extrabold rounded-xl shadow-xs hover:shadow active:scale-95 transition-all shrink-0"
@@ -1609,7 +1738,7 @@
             <div class="flex gap-3.5 items-start">
               <!-- 썸네일 (Hover 시 1.03 확대) -->
               <a 
-                href="${escapeHtml(purchaseHref(linkUrl))}"
+                href="${escapeHtml(purchaseHref(linkUrl))}" ${analyticsAttrs(item, linkUrl)}
                 target="_blank" 
                 rel="noopener noreferrer"
                 class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-xl overflow-hidden bg-stone-100 border border-stone-200/70 block"
@@ -1626,7 +1755,7 @@
               <!-- 상품명 & 가격 정보 -->
               <div class="flex-1 min-w-0 flex flex-col justify-between py-0.5">
                 <a 
-                  href="${escapeHtml(purchaseHref(linkUrl))}"
+                  href="${escapeHtml(purchaseHref(linkUrl))}" ${analyticsAttrs(item, linkUrl)}
                   target="_blank" 
                   rel="noopener noreferrer"
                   class="block group-hover:opacity-90 transition-opacity"
@@ -1660,7 +1789,7 @@
           <!-- 카드 하단 CTA 버튼 (새 탭 이동) -->
           <div class="mt-3.5 pt-2.5 border-t border-stone-100">
             <a 
-              href="${escapeHtml(purchaseHref(linkUrl))}"
+              href="${escapeHtml(purchaseHref(linkUrl))}" ${analyticsAttrs(item, linkUrl)}
               target="_blank" 
               rel="noopener noreferrer" 
               class="w-full py-2.5 px-4 ${theme.btnClass} rounded-xl font-black text-[13px] tracking-tight inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]"
