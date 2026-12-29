@@ -1256,32 +1256,31 @@
   },
   "shorts_items": [
     {
-      "id": "C8488F53201ED098D",
-      "product_code": "C8488F53201ED098D",
+      "id": "C3FF37377CE14BBF3",
+      "product_code": "C3FF37377CE14BBF3",
       "platform": "coupang",
-      "taca_item_id": "8982495988",
-      "product_id": "8982495988",
-      "title": "통밀백서 백프로 저당 통밀빵 담백한맛 단백질 비건 100% 통밀 식빵 곡물 프로틴 간식 식사 빵, 1개, 430g",
+      "taca_item_id": "9869943022",
+      "product_id": "9869943022",
+      "title": "호밀쌀빵 부드럽고 고소한 100%통밀식빵, 575g, 6개",
       "variant": "",
-      "image_url": "https://ads-partners.coupang.com/image1/RdslQdpZbSLLAKKmRacooYIDZj-jRWqXK6b1ihht2epkZSENlIsDZ4C13WE0shnixbBUaV6If6JbPZJZ18V5rljD9LOWALw8RBD3CtllKRMm1MEc6AoEkaTN3mzqLGLCJRyz5AoJKvz-dtNMj1TWWP1egarsDJWSdm7bKqJcLodlO_vHBZKqErPorXDalK5cL8rY2t97n23vNbxb2lEvgQJa01plfpYlymWy5Wj1kx_g1AEUez0IAxrbIX9uc22TqVB19WUgIv5hgTeup0_dQfmjinpBbiQi6pvvgFmm8dCIDc-1Ht1cRAzVnKxsBalSA_nchrMacklU0BtOziSJ4gsJpmN_54EFw2fQl1DbXVCGMxCNg3T8JVPzyowCQEt9K3Xdv44TPLJ9hMMBjOmShO8t-NMSeYJhm-QVodvnLDoC9dtVeaIGLd5xLg6O0HZc904zBvP2KtEzgSMeLBSi5QdHUY0Ucih8WS9B4VGtLwoPyG0WcQVtA3nxkPWvhWCMD0meDfFhFEerQZk1KlruRY94igw7XqssD4aDHQcU71GEe24TX8yBgltuvT8FNwZnkKz4",
+      "image_url": "https://ads-partners.coupang.com/image1/hoyQWLHTOIH2ZQ3IhouH5Ye5rzgxUq4SR1W-KoIe1h7ygSbqTABkrqg6R76xtt_IIIODa1sJn2j7_plmwopEPFyj59pURk6asPgBNfEIpfMbpB5DqPFeU3eDCMetVD13kheT9JzvMi908IHyyDQ5aJOq3R_Q5NPP5E8hehPHh7LzAMXZ01FbIaB2ufxyijcmONs-c-IEQsQ226ic5VqD7E_aTqei_s02Vna77TcmdQgJENSumcgVPsToqVJPo44Jlke8l96EBOMc4VpreoGCMm1L2zgPiVu8y1II1kQHJIWvhtLmxqQ-1-vZd77zZPAMPPnV70HsPkBRihrz572v9qUOuIwsSv25qzuuhv-IxlncBJFZkmS7YM-_iGCYqAd5WbQSi5EjX1jBtSCfwXiUspiPShp4YunfKl22BHcvxQe2374Kx1aM6xTtdZLUe8_S0gd0WbMmHOHxhEat7P5iu4KT5Ss107UOIeY10o-27BX8GAaSgi2LQD7faegGY8j9ky-9Yzdg0JqiiVpx1OAqnMtCsxjR786MCtvhHESDd_HqjxuiQ35OdgMSgoqssE52gQr1Zi2H7pN2l9jT7pTGUgkfwpDVIlWgkQFTTs1Ri2A7VLZe-g==",
       "image_fit": "contain",
-      "link_url": "https://link.coupang.com/re/AFFSDP?lptag=AF6687674&pageKey=8982495988&itemId=26300286248&vendorItemId=93278057899&traceid=V0-153-1ce877907ac6093d&clickBeacon=5db14090-02cf-11f2-8c8f-752449778803%7E3&requestid=20261229000005501145436279&token=31850C%7CMIXED&pt=1&slot=2",
-      "price_label": "11,900원",
-      "price_checked_at": "2026-12-29T00:00:05.487076+09:00",
-      "unit_price_text": "",
+      "link_url": "https://link.coupang.com/re/AFFSDP?lptag=AF6687674&pageKey=9869943022&itemId=29566621726&vendorItemId=96471490295&traceid=V0-153-856c3da92b59c980&clickBeacon=87f3c980-0398-11f2-8652-f95322559528%7E3&requestid=20261230000005247290997345&token=31850C%7CMIXED&pt=1&slot=4",
+      "price_label": "42,480원",
+      "price_checked_at": "2026-12-30T00:00:05.385847+09:00",
+      "unit_price_text": "개당 7,080원",
       "category": "식품",
       "is_featured": true,
       "managed_by": "daily_marketing_v2",
-      "featured_day": "2026-12-29",
+      "featured_day": "2026-12-30",
       "featured_state": "scheduled",
       "featured_slot": "morning-video",
       "channels": [
         "instagram",
         "youtube"
       ],
-      "item_id": "26300286248",
-      "vendor_item_id": "93278057899",
-      "shipping": "무료배송"
+      "item_id": "29566621726",
+      "vendor_item_id": "96471490295"
     },
     {
       "id": 1,
@@ -1310,6 +1309,33 @@
       "link_url": "https://link.coupang.com/a/hOAWQC9gnQ",
       "category": "식품",
       "is_featured": true
+    },
+    {
+      "id": "C8488F53201ED098D",
+      "product_code": "C8488F53201ED098D",
+      "platform": "coupang",
+      "taca_item_id": "8982495988",
+      "product_id": "8982495988",
+      "title": "통밀백서 백프로 저당 통밀빵 담백한맛 단백질 비건 100% 통밀 식빵 곡물 프로틴 간식 식사 빵, 1개, 430g",
+      "variant": "",
+      "image_url": "https://ads-partners.coupang.com/image1/RdslQdpZbSLLAKKmRacooYIDZj-jRWqXK6b1ihht2epkZSENlIsDZ4C13WE0shnixbBUaV6If6JbPZJZ18V5rljD9LOWALw8RBD3CtllKRMm1MEc6AoEkaTN3mzqLGLCJRyz5AoJKvz-dtNMj1TWWP1egarsDJWSdm7bKqJcLodlO_vHBZKqErPorXDalK5cL8rY2t97n23vNbxb2lEvgQJa01plfpYlymWy5Wj1kx_g1AEUez0IAxrbIX9uc22TqVB19WUgIv5hgTeup0_dQfmjinpBbiQi6pvvgFmm8dCIDc-1Ht1cRAzVnKxsBalSA_nchrMacklU0BtOziSJ4gsJpmN_54EFw2fQl1DbXVCGMxCNg3T8JVPzyowCQEt9K3Xdv44TPLJ9hMMBjOmShO8t-NMSeYJhm-QVodvnLDoC9dtVeaIGLd5xLg6O0HZc904zBvP2KtEzgSMeLBSi5QdHUY0Ucih8WS9B4VGtLwoPyG0WcQVtA3nxkPWvhWCMD0meDfFhFEerQZk1KlruRY94igw7XqssD4aDHQcU71GEe24TX8yBgltuvT8FNwZnkKz4",
+      "image_fit": "contain",
+      "link_url": "https://link.coupang.com/re/AFFSDP?lptag=AF6687674&pageKey=8982495988&itemId=26300286248&vendorItemId=93278057899&traceid=V0-153-1ce877907ac6093d&clickBeacon=5db14090-02cf-11f2-8c8f-752449778803%7E3&requestid=20261229000005501145436279&token=31850C%7CMIXED&pt=1&slot=2",
+      "price_label": "현재 가격 확인",
+      "price_checked_at": "2026-12-29T00:00:05.487076+09:00",
+      "unit_price_text": "",
+      "category": "식품",
+      "is_featured": true,
+      "managed_by": "daily_marketing_v2",
+      "featured_day": "2026-12-29",
+      "featured_state": "historical",
+      "featured_slot": "morning-video",
+      "channels": [
+        "instagram",
+        "youtube"
+      ],
+      "item_id": "26300286248",
+      "vendor_item_id": "93278057899"
     },
     {
       "id": "C346B5DDBB41C5EB3",
@@ -1418,33 +1444,6 @@
       ],
       "item_id": "18741110424",
       "vendor_item_id": "85873385264"
-    },
-    {
-      "id": "C3FF37377CE14BBF3",
-      "product_code": "C3FF37377CE14BBF3",
-      "platform": "coupang",
-      "taca_item_id": "9869943022",
-      "product_id": "9869943022",
-      "title": "호밀쌀빵 부드럽고 고소한 100%통밀식빵, 575g, 6개",
-      "variant": "",
-      "image_url": "https://ads-partners.coupang.com/image1/yjm0OGNALNCmVejoykcczk24XiNnfquvguToyOgRAV6kklBBNGp_Apqt3--Kt5HOtgbpwAe9S8JoccF5M_WdlxomFwlSW97GYZmCqG1Yd0BI8w2RBUQTrhM-VqPizs7SsQD0kcfjvFnDCk0wMgTrsPJmxYni1op_RllP6Bd6dbmpggnXAZGKxO1z_alrP5cgMru0ocIt6l6TUdsyUt3ioEK8x1V1pbpjuvUKmahxbVbXPUJZUkqj7h5J5J9I8D5JX_q7kDpl5fUnwc4XS4PetqZBKgSKzNaeo0_4NcifJgsCVSmC_bdNQQI5cCPzpYPFgINms8AkQZlEKY3VYaMA-8is_O5DXKE6jHLzkkkHONVSNRACj0nEe3v22LSg2XyZ4RfeEZ3-og_Eig-7Jd_DSZobjPJYVGdAMwaLRKNGTsb7i4x2dxzSwWkwNfdtH-o1C8Lz6MZenNGgMiPdjeUlNsPb5mCZYUIyK_sREGOctkZ86ZAdpoC2Uq4u7YytwEJ1TlYMAH1hud3tpKr0k4xTIXmCgYHAZtK_pA14ohchYaEJ01X79MV4LvL83pbbTQz3fwW9_0fL0AmxkZMzacln4kkuEtoc-I1I7iLZQgFVQdteYPE6fYLanMq8zYY=",
-      "image_fit": "contain",
-      "link_url": "https://link.coupang.com/re/AFFSDP?lptag=AF6687674&pageKey=9869943022&itemId=29566621726&vendorItemId=96471490295&traceid=V0-153-856c3da92b59c980&clickBeacon=de2fa490-0073-11f2-8c5b-57f3e62740fe%7E3&requestid=20261226000005045075692361&token=31850C%7CMIXED&pt=1&slot=4",
-      "price_label": "현재 가격 확인",
-      "price_checked_at": "2026-12-26T00:00:05.099851+09:00",
-      "unit_price_text": "",
-      "category": "식품",
-      "is_featured": true,
-      "managed_by": "daily_marketing_v2",
-      "featured_day": "2026-12-26",
-      "featured_state": "historical",
-      "featured_slot": "morning-video",
-      "channels": [
-        "instagram",
-        "youtube"
-      ],
-      "item_id": "29566621726",
-      "vendor_item_id": "96471490295"
     },
     {
       "id": "C103B4EBDDC5D93B5",
