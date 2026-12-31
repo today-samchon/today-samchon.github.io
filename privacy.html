@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>방문 통계 안내 · 특가.kr</title>
+<style>body{font:16px system-ui;line-height:1.8;max-width:700px;margin:40px auto;padding:20px;color:#172c2a}button{font:inherit;padding:12px;margin:8px 8px 8px 0}a{color:#165748}</style>
+<body><a href="/">홈으로</a><h1>방문 통계 안내</h1>
+<p>방문 통계가 활성화되어 있을 때 페이지 조회, 유입 채널, 화면에 보인 상품, 상품별 구매처 이동을 운영자의 서버에 기록합니다. 상품은 카드가 절반 이상 1초 동안 보였을 때 조회로 기록합니다. 외부 분석 서비스에는 보내지 않습니다.</p>
+<p>같은 브라우저의 방문을 추정하기 위해 무작위 식별자를 이 브라우저에 최대 30일 보관합니다. 이름·이메일·검색어·전체 방문 주소·제휴 링크를 보내지 않습니다. 서버는 식별자의 해시를 최대 30일 보관합니다. 측정 자료는 비공개이며 구매나 주문을 확인하는 자료가 아닙니다.</p>
+<p>같은 세션의 상품 조회를 중복 집계하지 않도록 세션 식별자와 조회한 상품 코드 목록을 브라우저에 30분 유효기간으로 보관합니다. 측정 제외를 선택하면 이 기록도 지웁니다.</p>
+<p>직접 입력과 유입 정보가 없는 방문은 구분되지 않습니다. 브라우저의 추적 방지 신호(DNT/GPC)를 존중하며, 아래에서 이 브라우저의 측정을 제외할 수 있습니다. 저장소가 차단되었거나 지워지면 설정이 유지되지 않을 수 있습니다.</p>
+<button id="off">이 브라우저 측정 제외</button><button id="on">측정 제외 해제</button><p id="status" role="status"></p>
+<script>
+function setChoice(off){try{localStorage.setItem('samchon_measurement_optout',String(off));localStorage.removeItem('samchon_measurement_v1');localStorage.removeItem('samchon_product_views_v1');document.getElementById('status').textContent=off?'이 브라우저의 측정을 제외했습니다.':'측정 제외를 해제했습니다. 사이트 통계가 활성화된 경우에만 수집합니다.';}catch(_){document.getElementById('status').textContent='브라우저 저장소가 차단되어 설정을 저장할 수 없습니다. 브라우저의 추적 방지 기능을 이용할 수 있습니다.';}}
+document.getElementById('off').onclick=()=>setChoice(true);document.getElementById('on').onclick=()=>setChoice(false);
+</script></body></html>

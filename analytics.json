@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "enabled": false,
+  "endpoint": "",
+  "retention_days": 30
+}
